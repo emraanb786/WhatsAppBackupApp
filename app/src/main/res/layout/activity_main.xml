@@ -13,11 +13,11 @@
         android:padding="24dp"
         android:gravity="center_horizontal">
 
-        <!-- 3D Logo Header -->
+        <!-- Top 3D App Shield Logo -->
         <ImageView
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:layout_marginTop="12dp"
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:layout_marginTop="8dp"
             android:src="@drawable/ic_logo_3d" />
 
         <TextView
@@ -27,7 +27,7 @@
             android:textSize="24sp"
             android:textStyle="bold"
             android:textColor="#E9EDEF"
-            android:layout_marginTop="12dp"/>
+            android:layout_marginTop="10dp"/>
 
         <TextView
             android:layout_width="wrap_content"
@@ -35,14 +35,16 @@
             android:text="Secure Local Vault • No Cloud Required"
             android:textSize="12sp"
             android:textColor="#8696A0"
-            android:layout_marginBottom="24dp"/>
+            android:layout_marginBottom="22dp"/>
 
-        <!-- Card 1: Schedule -->
-        <androidx.cardview.widget.CardView
+        <!-- Schedule Card -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#1F2C34"
+            app:strokeWidth="1dp"
             app:cardBackgroundColor="#111B21"
             android:layout_marginBottom="16dp">
 
@@ -72,6 +74,7 @@
                         android:layout_height="wrap_content"
                         android:text="Daily (Rozana Automatic Backup)"
                         android:textColor="#E9EDEF"
+                        android:buttonTint="#00A884"
                         android:checked="true"/>
 
                     <RadioButton
@@ -79,20 +82,22 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Weekly (Haftawar Backup)"
-                        android:textColor="#E9EDEF"/>
+                        android:textColor="#E9EDEF"
+                        android:buttonTint="#00A884"/>
 
                     <RadioButton
                         android:id="@+id/rbMonthly"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Monthly (Mahana Backup)"
-                        android:textColor="#E9EDEF"/>
+                        android:textColor="#E9EDEF"
+                        android:buttonTint="#00A884"/>
                 </RadioGroup>
 
                 <Button
                     android:id="@+id/btnSetSchedule"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="46dp"
                     android:text="Apply Schedule"
                     android:textSize="13sp"
                     android:textStyle="bold"
@@ -100,41 +105,41 @@
                     android:textColor="#00A884"
                     android:layout_marginTop="8dp"/>
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
 
-        <!-- Quick Action Buttons -->
+        <!-- Action Buttons -->
         <Button
             android:id="@+id/btnBackupNow"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="54dp"
             android:text="⚡ Backup Now (Abhi Backup Lein)"
-            android:textSize="15sp"
+            android:textSize="14sp"
             android:textStyle="bold"
             android:backgroundTint="#00A884"
             android:textColor="#FFFFFF"
-            android:layout_marginBottom="12dp"/>
+            android:layout_marginBottom="10dp"/>
 
         <Button
             android:id="@+id/btnRestore"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="54dp"
             android:text="📥 Restore Backup (Data Wapis Lein)"
-            android:textSize="15sp"
+            android:textSize="14sp"
             android:textStyle="bold"
             android:backgroundTint="#1F2C34"
             android:textColor="#53BDEB"
-            android:layout_marginBottom="20dp"/>
+            android:layout_marginBottom="16dp"/>
 
-        <!-- Progress Spinner (Backup chaltay waqt show hoga) -->
+        <!-- Loading Spinner -->
         <ProgressBar
             android:id="@+id/progressBar"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:visibility="gone"
             android:indeterminateTint="#00A884"
-            android:layout_marginBottom="12dp"/>
+            android:layout_marginBottom="8dp"/>
 
-        <!-- Status Card -->
+        <!-- Status Text -->
         <TextView
             android:id="@+id/tvStatus"
             android:layout_width="match_parent"
@@ -143,7 +148,63 @@
             android:textColor="#8696A0"
             android:textAlignment="center"
             android:textSize="13sp"
-            android:padding="12dp"/>
+            android:padding="8dp"/>
+
+        <!-- Spacer to push Footer cleanly to the bottom -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- FOOTER: Compact IT Tech Gaye Logo + Text -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:paddingBottom="4dp">
+
+            <!-- Mini Logo Badge -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_ittechgaye" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:text="Tech\nGaye"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10sp"
+                    android:lineSpacingMultiplier="0.85"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Thin Blue Accent Line under Logo -->
+            <View
+                android:layout_width="58dp"
+                android:layout_height="1.5dp"
+                android:layout_marginTop="2dp"
+                android:background="#3878FF" />
+
+            <!-- Powered by Text -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Powered by IT Tech Gaye"
+                android:textColor="#8696A0"
+                android:textSize="11sp" />
+
+        </LinearLayout>
 
     </LinearLayout>
 </ScrollView>
