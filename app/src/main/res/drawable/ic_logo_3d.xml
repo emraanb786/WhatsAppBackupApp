@@ -1,0 +1,55 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- 3D Base Outer Circle with Glow -->
+    <path
+        android:pathData="M60,10 A50,50 0 1,0 60,110 A50,50 0 1,0 60,10 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="10"
+                android:startY="10"
+                android:endX="110"
+                android:endY="110"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#1F2C34"/>
+                <item android:offset="1.0" android:color="#0B141A"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 3D Isometric Shield -->
+    <path
+        android:pathData="M60,24 L88,36 V62 C88,80 60,94 60,94 C60,94 32,80 32,62 V36 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="32"
+                android:startY="24"
+                android:endX="88"
+                android:endY="94"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#00A884"/>
+                <item android:offset="0.5" android:color="#005C4B"/>
+                <item android:offset="1.0" android:color="#02372C"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 3D Highlight Curve -->
+    <path
+        android:pathData="M60,24 L88,36 V62 C88,80 60,94 60,94 Z"
+        android:fillColor="#15FFFFFF"/>
+
+    <!-- Center Sync Arrows (Backup Symbol) -->
+    <path
+        android:pathData="M60,45 A14,14 0 0,1 74,59 H70 L76,67 L82,59 H78 A18,18 0 0,0 42,59 H46 A14,14 0 0,1 60,45 Z"
+        android:fillColor="#FFFFFF"/>
+    
+    <path
+        android:pathData="M60,73 A14,14 0 0,1 46,59 H50 L44,51 L38,59 H42 A18,18 0 0,0 78,59 H74 A14,14 0 0,1 60,73 Z"
+        android:fillColor="#25D366"/>
+
+</vector>
