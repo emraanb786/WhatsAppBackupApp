@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="88dp"
+    android:viewportWidth="96"
+    android:viewportHeight="88">
+
+    <!-- Blue 'IT' Monogram Structure -->
+    <path
+        android:fillColor="#3878FF"
+        android:pathData="M0,0 H96 V24 H0 Z" />
+    <path
+        android:fillColor="#3878FF"
+        android:pathData="M0,24 H28 V88 H0 Z" />
+    <path
+        android:fillColor="#3878FF"
+        android:pathData="M56,24 H80 V88 H56 Z" />
+
+    <!-- Circuit Cutout Nodes & Trace -->
+    <path
+        android:fillColor="#0B141A"
+        android:pathData="M26,18 A8,8 0 1,0 26,34 A8,8 0 1,0 26,18 Z" />
+    <path
+        android:fillColor="#0B141A"
+        android:pathData="M9,42 H29 V48 H9 Z" />
+    <path
+        android:fillColor="#0B141A"
+        android:pathData="M9,42 H15 V66 H9 Z" />
+    <path
+        android:fillColor="#0B141A"
+        android:pathData="M12,58 A8,8 0 1,0 12,74 A8,8 0 1,0 12,58 Z" />
+
+</vector>
