@@ -32,7 +32,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Multi-Account and Dual WhatsApp Vault"
+            android:text="Multi-Account &amp; Dual WhatsApp Vault"
             android:textSize="12sp"
             android:textColor="#8696A0"
             android:layout_marginBottom="16dp" />
@@ -56,7 +56,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="System and WhatsApp Storage"
+                    android:text="System &amp; WhatsApp Storage"
                     android:textColor="#00A884"
                     android:textStyle="bold"
                     android:textSize="13sp"
@@ -157,6 +157,7 @@
                     android:textSize="13sp"
                     app:thumbTint="#00A884"
                     app:trackTint="#202C33"
+                    android:checked="true"
                     android:layout_marginTop="6dp" />
 
             </LinearLayout>
@@ -273,41 +274,20 @@
             android:textSize="12sp"
             android:padding="6dp" />
 
-        <!-- FOOTER: IT TECH GAYE BRANDING -->
+        <!-- PERFECT BRANDING FOOTER: IT TECH GAYE (CENTERED LOGO) -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center_horizontal"
-            android:layout_marginTop="20dp"
-            android:paddingBottom="10dp">
+            android:layout_marginTop="24dp"
+            android:paddingBottom="12dp">
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <ImageView
-                    android:layout_width="26dp"
-                    android:layout_height="24dp"
-                    android:src="@drawable/ic_ittechgaye" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:text="IT Tech Gaye"
-                    android:textColor="#FFFFFF"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <View
-                android:layout_width="80dp"
-                android:layout_height="2dp"
-                android:layout_marginTop="4dp"
-                android:background="#3878FF" />
+            <ImageView
+                android:layout_width="140dp"
+                android:layout_height="44dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/it_tech_gaye" />
 
             <TextView
                 android:layout_width="wrap_content"
