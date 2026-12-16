@@ -15,8 +15,8 @@
 
         <!-- Top Header Logo -->
         <ImageView
-            android:layout_width="80dp"
-            android:layout_height="80dp"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
             android:layout_marginTop="6dp"
             android:src="@drawable/ic_logo_3d" />
 
@@ -27,12 +27,12 @@
             android:textSize="22sp"
             android:textStyle="bold"
             android:textColor="#E9EDEF"
-            android:layout_marginTop="8dp" />
+            android:layout_marginTop="6dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Multi-Account &amp; Dual WhatsApp Vault"
+            android:text="Multi-Account &amp; SD Card Vault"
             android:textSize="12sp"
             android:textColor="#8696A0"
             android:layout_marginBottom="16dp" />
@@ -45,7 +45,7 @@
             app:strokeColor="#1F2C34"
             app:strokeWidth="1dp"
             app:cardBackgroundColor="#111B21"
-            android:layout_marginBottom="14dp">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -56,7 +56,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="System &amp; WhatsApp Storage"
+                    android:text="📊 Storage Overview"
                     android:textColor="#00A884"
                     android:textStyle="bold"
                     android:textSize="13sp"
@@ -100,7 +100,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Phone Free Space"
+                            android:text="Selected Drive Free"
                             android:textColor="#8696A0"
                             android:textSize="11sp" />
 
@@ -118,7 +118,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- CARD 2: MULTI-ACCOUNT SELECTOR -->
+        <!-- CARD 2: BACKUP DESTINATION (SD CARD / INTERNAL) -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -126,7 +126,7 @@
             app:strokeColor="#1F2C34"
             app:strokeWidth="1dp"
             app:cardBackgroundColor="#111B21"
-            android:layout_marginBottom="14dp">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -137,11 +137,44 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Select Target Account"
+                    android:text="💾 Save Backup To:"
                     android:textColor="#00A884"
                     android:textStyle="bold"
                     android:textSize="13sp"
-                    android:layout_marginBottom="8dp" />
+                    android:layout_marginBottom="6dp" />
+
+                <Spinner
+                    android:id="@+id/spDestination"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- CARD 3: MULTI-ACCOUNT SELECTOR -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="14dp"
+            app:strokeColor="#1F2C34"
+            app:strokeWidth="1dp"
+            app:cardBackgroundColor="#111B21"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📱 Select Target WhatsApp"
+                    android:textColor="#00A884"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:layout_marginBottom="6dp" />
 
                 <Spinner
                     android:id="@+id/spTargetAccount"
@@ -163,7 +196,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- CARD 3: SCHEDULE -->
+        <!-- CARD 4: SCHEDULE -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -182,7 +215,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Auto-Backup Frequency"
+                    android:text="⏰ Auto-Backup Frequency"
                     android:textColor="#00A884"
                     android:textStyle="bold"
                     android:textSize="13sp"
@@ -280,7 +313,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center_horizontal"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="20dp"
             android:paddingBottom="12dp">
 
             <ImageView
