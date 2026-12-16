@@ -10,6 +10,7 @@ import android.view.View
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import androidx.work.*
+import com.google.android.material.switchmaterial.SwitchMaterial
 import java.util.concurrent.TimeUnit
 
 class MainActivity : AppCompatActivity() {
@@ -17,6 +18,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvStatus: TextView
     private lateinit var progressBar: ProgressBar
     private lateinit var btnBackupNow: Button
+    private lateinit var spTargetAccount: Spinner
+    private lateinit var switchExcludeVideos: SwitchMaterial
+    private lateinit var tvWhatsAppSize: TextView
+    private lateinit var tvFreeSpace: TextView
+
+    private var accounts: List<WhatsAppAccount> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,6 +37,12 @@ class MainActivity : AppCompatActivity() {
         val btnRestore = findViewById<Button>(R.id.btnRestore)
         tvStatus = findViewById(R.id.tvStatus)
         progressBar = findViewById(R.id.progressBar)
+        spTargetAccount = findViewById(R.id.spTargetAccount)
+        switchExcludeVideos = findViewById(R.id.switchExcludeVideos)
+        tvWhatsAppSize = findViewById(R.id.tvWhatsAppSize)
+        tvFreeSpace = findViewById(R.id.tvFreeSpace)
+
+        loadDashboardData()
 
         btnSetSchedule.setOnClickListener {
             val days: Long = when (rgSchedule.checkedRadioButtonId) {
@@ -44,20 +57,29 @@ class MainActivity : AppCompatActivity() {
         }
 
         btnBackupNow.setOnClickListener {
-            tvStatus.text = "Status: 12GB Backup ban raha hai, mobile use na karein..."
+            if (accounts.isEmpty()) {
+                Toast.makeText(this, "Koi WhatsApp account nahi mila!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val selectedAccount = accounts[spTargetAccount.selectedItemPosition]
+            val excludeVideos = switchExcludeVideos.isChecked
+
+            tvStatus.text = "Status: Backing up ${selectedAccount.name}..."
             progressBar.visibility = View.VISIBLE
             btnBackupNow.isEnabled = false
 
             Thread {
-                val success = BackupManager.performBackup()
+                val success = BackupManager.performBackup(selectedAccount, excludeVideos)
                 runOnUiThread {
                     progressBar.visibility = View.GONE
                     btnBackupNow.isEnabled = true
                     if (success) {
-                        tvStatus.text = "Status: Backup Mukammal! Folder: /MyWABackups"
+                        tvStatus.text = "Status: ${selectedAccount.name} Backup Mukammal! (/MyWABackups)"
                         Toast.makeText(this, "Backup 100% Kamyab raha!", Toast.LENGTH_LONG).show()
+                        loadDashboardData()
                     } else {
-                        tvStatus.text = "Status: Backup Fail! Storage memory check karein."
+                        tvStatus.text = "Status: Backup Fail! Storage ya permission check karein."
                         Toast.makeText(this, "Backup Fail!", Toast.LENGTH_SHORT).show()
                     }
                 }
@@ -65,15 +87,18 @@ class MainActivity : AppCompatActivity() {
         }
 
         btnRestore.setOnClickListener {
-            tvStatus.text = "Status: Data restore ho raha hai..."
+            if (accounts.isEmpty()) return@setOnClickListener
+            val selectedAccount = accounts[spTargetAccount.selectedItemPosition]
+
+            tvStatus.text = "Status: Restoring ${selectedAccount.name}..."
             progressBar.visibility = View.VISIBLE
 
             Thread {
-                val success = BackupManager.performRestore()
+                val success = BackupManager.performRestore(selectedAccount)
                 runOnUiThread {
                     progressBar.visibility = View.GONE
                     if (success) {
-                        tvStatus.text = "Status: Restore complete! Ab WhatsApp open karein."
+                        tvStatus.text = "Status: ${selectedAccount.name} restored! Ab WhatsApp khol kar verify karein."
                         Toast.makeText(this, "Restore Mukammal!", Toast.LENGTH_LONG).show()
                     } else {
                         tvStatus.text = "Status: Restore fail. Backup file nahi mili."
@@ -81,6 +106,27 @@ class MainActivity : AppCompatActivity() {
                 }
             }.start()
         }
+    }
+
+    private fun loadDashboardData() {
+        Thread {
+            accounts = BackupManager.detectAccounts()
+            val accountNames = accounts.map { it.name }
+
+            var totalBytes: Long = 0
+            for (acc in accounts) {
+                totalBytes += BackupManager.calculateSize(acc.path)
+            }
+            val freeBytes = BackupManager.getFreeSpace()
+
+            runOnUiThread {
+                val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, accountNames)
+                spTargetAccount.adapter = adapter
+
+                tvWhatsAppSize.text = String.format("%.2f GB", totalBytes / (1024.0 * 1024.0 * 1024.0))
+                tvFreeSpace.text = String.format("%.2f GB Free", freeBytes / (1024.0 * 1024.0 * 1024.0))
+            }
+        }.start()
     }
 
     private fun scheduleBackup(intervalDays: Long) {
