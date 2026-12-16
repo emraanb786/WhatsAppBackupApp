@@ -19,11 +19,13 @@ class MainActivity : AppCompatActivity() {
     private lateinit var progressBar: ProgressBar
     private lateinit var btnBackupNow: Button
     private lateinit var spTargetAccount: Spinner
+    private lateinit var spDestination: Spinner
     private lateinit var switchExcludeVideos: SwitchMaterial
     private lateinit var tvWhatsAppSize: TextView
     private lateinit var tvFreeSpace: TextView
 
     private var accounts: List<WhatsAppAccount> = emptyList()
+    private var destinations: List<StorageDestination> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,11 +40,22 @@ class MainActivity : AppCompatActivity() {
         tvStatus = findViewById(R.id.tvStatus)
         progressBar = findViewById(R.id.progressBar)
         spTargetAccount = findViewById(R.id.spTargetAccount)
+        spDestination = findViewById(R.id.spDestination)
         switchExcludeVideos = findViewById(R.id.switchExcludeVideos)
         tvWhatsAppSize = findViewById(R.id.tvWhatsAppSize)
         tvFreeSpace = findViewById(R.id.tvFreeSpace)
 
         loadDashboardData()
+
+        spDestination.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                if (destinations.isNotEmpty()) {
+                    val dest = destinations[position]
+                    tvFreeSpace.text = String.format("%.2f GB Free", dest.freeSpaceGb)
+                }
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
 
         btnSetSchedule.setOnClickListener {
             val days: Long = when (rgSchedule.checkedRadioButtonId) {
@@ -57,29 +70,30 @@ class MainActivity : AppCompatActivity() {
         }
 
         btnBackupNow.setOnClickListener {
-            if (accounts.isEmpty()) {
-                Toast.makeText(this, "Koi WhatsApp account nahi mila!", Toast.LENGTH_SHORT).show()
+            if (accounts.isEmpty() || destinations.isEmpty()) {
+                Toast.makeText(this, "Account ya Storage Destination nahi mili!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
             val selectedAccount = accounts[spTargetAccount.selectedItemPosition]
+            val selectedDest = destinations[spDestination.selectedItemPosition]
             val excludeVideos = switchExcludeVideos.isChecked
 
-            tvStatus.text = "Status: Backing up ${selectedAccount.name}..."
+            tvStatus.text = "Status: Backing up ${selectedAccount.name} to ${selectedDest.name}..."
             progressBar.visibility = View.VISIBLE
             btnBackupNow.isEnabled = false
 
             Thread {
-                val success = BackupManager.performBackup(selectedAccount, excludeVideos)
+                val success = BackupManager.performBackup(selectedAccount, selectedDest.folder, excludeVideos)
                 runOnUiThread {
                     progressBar.visibility = View.GONE
                     btnBackupNow.isEnabled = true
                     if (success) {
-                        tvStatus.text = "Status: ${selectedAccount.name} Backup Mukammal! (/MyWABackups)"
+                        tvStatus.text = "Status: Backup Mukammal in ${selectedDest.name}!"
                         Toast.makeText(this, "Backup 100% Kamyab raha!", Toast.LENGTH_LONG).show()
                         loadDashboardData()
                     } else {
-                        tvStatus.text = "Status: Backup Fail! Storage ya permission check karein."
+                        tvStatus.text = "Status: Backup Fail! Memory ya Permission check karein."
                         Toast.makeText(this, "Backup Fail!", Toast.LENGTH_SHORT).show()
                     }
                 }
@@ -87,18 +101,19 @@ class MainActivity : AppCompatActivity() {
         }
 
         btnRestore.setOnClickListener {
-            if (accounts.isEmpty()) return@setOnClickListener
+            if (accounts.isEmpty() || destinations.isEmpty()) return@setOnClickListener
             val selectedAccount = accounts[spTargetAccount.selectedItemPosition]
+            val selectedDest = destinations[spDestination.selectedItemPosition]
 
-            tvStatus.text = "Status: Restoring ${selectedAccount.name}..."
+            tvStatus.text = "Status: Restoring from ${selectedDest.name}..."
             progressBar.visibility = View.VISIBLE
 
             Thread {
-                val success = BackupManager.performRestore(selectedAccount)
+                val success = BackupManager.performRestore(selectedAccount, selectedDest.folder)
                 runOnUiThread {
                     progressBar.visibility = View.GONE
                     if (success) {
-                        tvStatus.text = "Status: ${selectedAccount.name} restored! Ab WhatsApp khol kar verify karein."
+                        tvStatus.text = "Status: ${selectedAccount.name} restored! Ab WhatsApp open karein."
                         Toast.makeText(this, "Restore Mukammal!", Toast.LENGTH_LONG).show()
                     } else {
                         tvStatus.text = "Status: Restore fail. Backup file nahi mili."
@@ -111,20 +126,24 @@ class MainActivity : AppCompatActivity() {
     private fun loadDashboardData() {
         Thread {
             accounts = BackupManager.detectAccounts()
-            val accountNames = accounts.map { it.name }
+            destinations = BackupManager.getAvailableDestinations(this)
 
             var totalBytes: Long = 0
             for (acc in accounts) {
                 totalBytes += BackupManager.calculateSize(acc.path)
             }
-            val freeBytes = BackupManager.getFreeSpace()
 
             runOnUiThread {
-                val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, accountNames)
-                spTargetAccount.adapter = adapter
+                val accountNames = accounts.map { it.name }
+                spTargetAccount.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, accountNames)
+
+                val destNames = destinations.map { "${it.name} (${String.format("%.1f", it.freeSpaceGb)} GB Free)" }
+                spDestination.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, destNames)
 
                 tvWhatsAppSize.text = String.format("%.2f GB", totalBytes / (1024.0 * 1024.0 * 1024.0))
-                tvFreeSpace.text = String.format("%.2f GB Free", freeBytes / (1024.0 * 1024.0 * 1024.0))
+                if (destinations.isNotEmpty()) {
+                    tvFreeSpace.text = String.format("%.2f GB Free", destinations[0].freeSpaceGb)
+                }
             }
         }.start()
     }
