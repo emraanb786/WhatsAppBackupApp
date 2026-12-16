@@ -9,8 +9,12 @@ import android.provider.Settings
 import android.view.View
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.FileProvider
 import androidx.work.*
 import com.google.android.material.switchmaterial.SwitchMaterial
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.*
 import java.util.concurrent.TimeUnit
 
 class MainActivity : AppCompatActivity() {
@@ -23,6 +27,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var switchExcludeVideos: SwitchMaterial
     private lateinit var tvWhatsAppSize: TextView
     private lateinit var tvFreeSpace: TextView
+    private lateinit var tvLastBackupInfo: TextView
+    private lateinit var btnShareBackup: Button
 
     private var accounts: List<WhatsAppAccount> = emptyList()
     private var destinations: List<StorageDestination> = emptyList()
@@ -44,6 +50,8 @@ class MainActivity : AppCompatActivity() {
         switchExcludeVideos = findViewById(R.id.switchExcludeVideos)
         tvWhatsAppSize = findViewById(R.id.tvWhatsAppSize)
         tvFreeSpace = findViewById(R.id.tvFreeSpace)
+        tvLastBackupInfo = findViewById(R.id.tvLastBackupInfo)
+        btnShareBackup = findViewById(R.id.btnShareBackup)
 
         loadDashboardData()
 
@@ -52,6 +60,7 @@ class MainActivity : AppCompatActivity() {
                 if (destinations.isNotEmpty()) {
                     val dest = destinations[position]
                     tvFreeSpace.text = String.format("%.2f GB Free", dest.freeSpaceGb)
+                    updateLastBackupCard(dest.folder)
                 }
             }
             override fun onNothingSelected(parent: AdapterView<*>?) {}
@@ -92,6 +101,7 @@ class MainActivity : AppCompatActivity() {
                         tvStatus.text = "Status: Backup Mukammal in ${selectedDest.name}!"
                         Toast.makeText(this, "Backup 100% Kamyab raha!", Toast.LENGTH_LONG).show()
                         loadDashboardData()
+                        updateLastBackupCard(selectedDest.folder)
                     } else {
                         tvStatus.text = "Status: Backup Fail! Memory ya Permission check karein."
                         Toast.makeText(this, "Backup Fail!", Toast.LENGTH_SHORT).show()
@@ -121,6 +131,44 @@ class MainActivity : AppCompatActivity() {
                 }
             }.start()
         }
+
+        btnShareBackup.setOnClickListener {
+            if (destinations.isEmpty()) return@setOnClickListener
+            val selectedDest = destinations[spDestination.selectedItemPosition]
+            val files = selectedDest.folder.listFiles()?.filter { it.extension == "zip" }
+
+            if (files.isNullOrEmpty()) {
+                Toast.makeText(this, "Koi backup file nahi mili share karne ke liye!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val latestFile = files.maxByOrNull { it.lastModified() } ?: return@setOnClickListener
+            shareFile(latestFile)
+        }
+    }
+
+    private fun updateLastBackupCard(folder: File) {
+        val files = folder.listFiles()?.filter { it.extension == "zip" }
+        if (!files.isNullOrEmpty()) {
+            val latest = files.maxByOrNull { it.lastModified() }!!
+            val date = SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(Date(latest.lastModified()))
+            val sizeMb = latest.length() / (1024.0 * 1024.0)
+            tvLastBackupInfo.text = "File: ${latest.name}\nSize: ${String.format("%.1f MB", sizeMb)} • Date: $date"
+            btnShareBackup.isEnabled = true
+        } else {
+            tvLastBackupInfo.text = "Is folder mein abhi tak koi backup nahi mila."
+            btnShareBackup.isEnabled = false
+        }
+    }
+
+    private fun shareFile(file: File) {
+        val uri = FileProvider.getUriForFile(this, "$packageName.provider", file)
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "application/zip"
+            putExtra(Intent.EXTRA_STREAM, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        startActivity(Intent.createChooser(intent, "Share WhatsApp Backup Via:"))
     }
 
     private fun loadDashboardData() {
@@ -143,13 +191,21 @@ class MainActivity : AppCompatActivity() {
                 tvWhatsAppSize.text = String.format("%.2f GB", totalBytes / (1024.0 * 1024.0 * 1024.0))
                 if (destinations.isNotEmpty()) {
                     tvFreeSpace.text = String.format("%.2f GB Free", destinations[0].freeSpaceGb)
+                    updateLastBackupCard(destinations[0].folder)
                 }
             }
         }.start()
     }
 
     private fun scheduleBackup(intervalDays: Long) {
-        val backupRequest = PeriodicWorkRequestBuilder<BackupWorker>(intervalDays, TimeUnit.DAYS).build()
+        val constraints = Constraints.Builder()
+            .setRequiresBatteryNotLow(true)
+            .build()
+
+        val backupRequest = PeriodicWorkRequestBuilder<BackupWorker>(intervalDays, TimeUnit.DAYS)
+            .setConstraints(constraints)
+            .build()
+
         WorkManager.getInstance(this).enqueueUniquePeriodicWork(
             "WABackupTask",
             ExistingPeriodicWorkPolicy.UPDATE,
