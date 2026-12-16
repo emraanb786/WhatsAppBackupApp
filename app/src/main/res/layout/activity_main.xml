@@ -13,10 +13,10 @@
         android:padding="20dp"
         android:gravity="center_horizontal">
 
-        <!-- Top Header Logo -->
+        <!-- Top Header 3D Logo -->
         <ImageView
-            android:layout_width="72dp"
-            android:layout_height="72dp"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
             android:layout_marginTop="6dp"
             android:src="@drawable/ic_logo_3d" />
 
@@ -24,18 +24,47 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="WA Backup Pro"
-            android:textSize="22sp"
+            android:textSize="23sp"
             android:textStyle="bold"
             android:textColor="#E9EDEF"
             android:layout_marginTop="6dp" />
 
-        <TextView
+        <!-- Status Badges -->
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Multi-Account &amp; SD Card Vault"
-            android:textSize="12sp"
-            android:textColor="#8696A0"
-            android:layout_marginBottom="16dp" />
+            android:orientation="horizontal"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="● SYSTEM ACTIVE"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="#00A884"
+                android:background="#1500A884"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp" />
+
+            <TextView
+                android:id="@+id/tvSdBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="💾 SD CARD READY"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="#53BDEB"
+                android:background="#1553BDEB"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp" />
+        </LinearLayout>
 
         <!-- CARD 1: LIVE STORAGE DASHBOARD -->
         <com.google.android.material.card.MaterialCardView
@@ -137,7 +166,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="💾 Save Backup To:"
+                    android:text="💾 Backup Storage Destination"
                     android:textColor="#00A884"
                     android:textStyle="bold"
                     android:textSize="13sp"
@@ -151,7 +180,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- CARD 3: MULTI-ACCOUNT SELECTOR -->
+        <!-- CARD 3: TARGET WHATSAPP ACCOUNT -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -185,7 +214,7 @@
                     android:id="@+id/switchExcludeVideos"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Exclude Videos (Fast Backup)"
+                    android:text="Exclude Videos (Super Fast Backup)"
                     android:textColor="#E9EDEF"
                     android:textSize="13sp"
                     app:thumbTint="#00A884"
@@ -307,13 +336,61 @@
             android:textSize="12sp"
             android:padding="6dp" />
 
-        <!-- PERFECT BRANDING FOOTER: IT TECH GAYE (CENTERED LOGO) -->
+        <!-- CARD 5: BACKUP VAULT EXPLORER -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="14dp"
+            app:strokeColor="#1F2C34"
+            app:strokeWidth="1dp"
+            app:cardBackgroundColor="#111B21"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📦 Last Backup Details"
+                    android:textColor="#00A884"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:id="@+id/tvLastBackupInfo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="No backup found yet."
+                    android:textColor="#E9EDEF"
+                    android:textSize="12sp"
+                    android:layout_marginBottom="10dp" />
+
+                <Button
+                    android:id="@+id/btnShareBackup"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:text="📤 Share / Export Backup File"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="#202C33"
+                    android:textColor="#53BDEB" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- FOOTER: IT TECH GAYE -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center_horizontal"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="16dp"
             android:paddingBottom="12dp">
 
             <ImageView
